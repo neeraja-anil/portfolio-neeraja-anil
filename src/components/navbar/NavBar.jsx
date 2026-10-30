@@ -1,30 +1,72 @@
-import React from "react";
-import { Container, Item, Left, Logo, Right, Wrapper, MenuBar } from "./style";
-import { Link } from "react-scroll";
-// import { RiMenu4Line } from "react-icons/ri";
+import React, { useEffect, useState } from "react";
+import {
+    Container,
+    Item,
+    Links,
+    Logo,
+    MenuButton,
+    MenuIcon,
+    PaletteButton,
+    Progress,
+    ResumeButton,
+    Right,
+    Wrapper,
+} from "./style";
+import { profile } from "../../data/resume";
 
-const NavBar = ({ toggle }) => {
+export const navLinks = [
+    { to: "about", label: "About" },
+    { to: "experience", label: "Experience" },
+    { to: "skills", label: "Skills" },
+    { to: "projects", label: "Projects" },
+    { to: "contact", label: "Contact" },
+];
+
+export const scrollProps = { smooth: true, duration: 600, offset: -72 };
+
+export const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+
+const NavBar = ({ toggle, openPalette }) => {
+    const [scrolled, setScrolled] = useState(false);
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        const onScroll = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            setScrolled(window.scrollY > 8);
+            setProgress(max > 0 ? window.scrollY / max : 0);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     return (
-        <Container>
+        <Container $scrolled={scrolled}>
             <Wrapper>
-                <Link to="home" smooth={true} duration={1000}>
-                    <Left>
-                        <Logo>NP</Logo>
-                    </Left>
-                </Link>
+                <Logo to="home" href="#home" {...scrollProps}>
+                    neeraja<span>.p</span>
+                </Logo>
                 <Right>
-                    <MenuBar onClick={toggle} />
-                    <Link to="about" smooth={true} duration={1000}>
-                        <Item activeStyle={{ color: "#00BFA6" }}>ABOUT</Item>
-                    </Link>
-                    <Link to="projects" smooth={true} duration={1000}>
-                        <Item>PROJECTS</Item>
-                    </Link>
-                    <Link to="contact" smooth={true} duration={1000}>
-                        <Item>CONTACT</Item>
-                    </Link>
+                    <Links>
+                        {navLinks.map(link => (
+                            <Item key={link.to} to={link.to} href={`#${link.to}`} spy {...scrollProps}>
+                                {link.label}
+                            </Item>
+                        ))}
+                    </Links>
+                    <PaletteButton type="button" onClick={openPalette} aria-label="Open command palette">
+                        {isMac ? "⌘" : "Ctrl"} K
+                    </PaletteButton>
+                    <ResumeButton href={profile.resume} target="_blank" rel="noreferrer">
+                        Resume
+                    </ResumeButton>
+                    <MenuButton onClick={toggle} aria-label="Open menu">
+                        <MenuIcon />
+                    </MenuButton>
                 </Right>
             </Wrapper>
+            <Progress $progress={progress} aria-hidden="true" />
         </Container>
     );
 };
