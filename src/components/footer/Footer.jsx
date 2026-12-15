@@ -1,97 +1,130 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import {
-    Button,
-    ContactForm,
-    Container,
-    Message,
-    Item,
-    Title,
-    Wrapper,
-    InputContainer,
-    ContactContainer,
-    ImageContainer,
-    Image,
-    SocialMediaContainer,
-    Icon,
-} from "./style";
+import toast from "react-hot-toast";
 import { SiGithub, SiGmail } from "react-icons/si";
-import contact from "../../svg/undraw_contact_us_-15-o2.svg";
-import toast from 'react-hot-toast'
+import { FaLinkedin } from "react-icons/fa";
+import { FiCheck, FiCopy, FiFileText } from "react-icons/fi";
+import {
+    Bottom,
+    Channel,
+    Channels,
+    ContactForm,
+    CopyButton,
+    Input,
+    Label,
+    Message,
+    Pitch,
+    Submit,
+    Wrapper,
+} from "./style";
+import { Section } from "../common/style";
+import SectionHeader from "../common/SectionHeader";
+import Reveal from "../common/Reveal";
+import { profile } from "../../data/resume";
+import { isMac } from "../navbar/NavBar";
 
 const SERVICE_ID = process.env.REACT_APP_SERVICE_ID;
 const TEMPLATE_ID = process.env.REACT_APP_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.REACT_APP_PUBLIC_KEY;
-console.log(process.env.REACT_APP_TEMPLATE_ID)
+
+const channels = [
+    { icon: <SiGmail />, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { icon: <FaLinkedin />, label: "LinkedIn", value: "neeraja-anilkumar", href: profile.linkedin },
+    { icon: <SiGithub />, label: "GitHub", value: "neeraja-anil", href: profile.github },
+    { icon: <FiFileText />, label: "Resume", value: "PDF", href: profile.resume },
+];
+
 const Footer = () => {
-
     const form = useRef();
+    const [sending, setSending] = useState(false);
+    const [copied, setCopied] = useState(false);
 
-    const sendEmail = async (e) => {
-        e.preventDefault();
+    const copyEmail = async () => {
         try {
-            const res = await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY);
-            if (res.status === 200) toast.success('Your mail has been successfully sent.')
-        } catch (error) {
-            console.log(error);
-            toast.error('Sorry, some unknown error!')
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${profile.email}`;
         }
-        e.target.reset();
+    };
+
+    const sendEmail = async e => {
+        e.preventDefault();
+        setSending(true);
+        try {
+            await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY);
+            toast.success("Thanks! Your message is on its way.");
+            form.current.reset();
+        } catch (error) {
+            console.error(error);
+            toast.error(`Couldn't send that. Please email me at ${profile.email}.`);
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
-        <Container id="contact">
-            <Wrapper>
-                <Title>Contact Me</Title>
-                <ContactContainer>
-                    <ImageContainer>
-                        <Image src={contact} />
-                    </ImageContainer>
-                    <ContactForm ref={form} onSubmit={sendEmail}>
-                        <InputContainer>
-                            <Item type="text" placeholder="Name" name="from_name" required />
-                        </InputContainer>
-                        <InputContainer>
-                            <Item
-                                type="email"
-                                placeholder="Email"
-                                name="from_email"
-                                required
-                            />
-                        </InputContainer>
-                        <InputContainer>
-                            <Message
-                                type="text"
-                                placeholder="Message"
-                                name="message"
-                                required
-                                rows={4}
-                                cols={50}
-                            />
-                        </InputContainer>
-                        <Button>Send</Button>
-                    </ContactForm>
-                </ContactContainer>
-                <SocialMediaContainer>
-                    <Icon>
-                        <a
-                            href="https://github.com/neeraja-anil"
-                            style={{ textDecoration: "none", color: "inherit" }}
-                        >
-                            <SiGithub />
-                        </a>
-                    </Icon>
-                    <Icon>
-                        <a
-                            href="mailto:neerajaanil1026@gmail.com"
-                            style={{ textDecoration: "none", color: "inherit" }}
-                        >
-                            <SiGmail />
-                        </a>
-                    </Icon>
-                </SocialMediaContainer>
-            </Wrapper>
-        </Container>
+        <>
+            <Section id="contact">
+                <SectionHeader index="05" eyebrow="Contact" title="Hiring? I'd love to hear about the role." />
+                <Wrapper>
+                    <Reveal>
+                        <Pitch>
+                            I'm looking for a software engineering role, ideally backend with Java and Spring
+                            Boot. I've shipped React front ends too, so full-stack teams are a good fit as well.
+                            Email is the fastest way to reach me, or send a message using the form.
+                        </Pitch>
+                        <Channels>
+                            {channels.map(channel => (
+                                <li key={channel.label}>
+                                    <Channel
+                                        href={channel.href}
+                                        target={channel.href.startsWith("mailto:") ? undefined : "_blank"}
+                                        rel="noreferrer"
+                                    >
+                                        {channel.icon}
+                                        {channel.label}
+                                        <span>{channel.value}</span>
+                                    </Channel>
+                                </li>
+                            ))}
+                            <li>
+                                <CopyButton type="button" onClick={copyEmail} $copied={copied}>
+                                    {copied ? <FiCheck /> : <FiCopy />}
+                                    {copied ? "Copied to clipboard" : "Copy email address"}
+                                </CopyButton>
+                            </li>
+                        </Channels>
+                    </Reveal>
+                    <Reveal delay={120}>
+                        <ContactForm ref={form} onSubmit={sendEmail}>
+                            <Label>
+                                Name
+                                <Input type="text" name="from_name" placeholder="Your name" required />
+                            </Label>
+                            <Label>
+                                Email
+                                <Input type="email" name="from_email" placeholder="you@company.com" required />
+                            </Label>
+                            <Label>
+                                Message
+                                <Message name="message" placeholder="Tell me about the role and team" required rows={5} />
+                            </Label>
+                            <Submit type="submit" disabled={sending}>
+                                {sending ? "Sending…" : "Send message"}
+                            </Submit>
+                        </ContactForm>
+                    </Reveal>
+                </Wrapper>
+            </Section>
+            <Bottom>
+                <span>© {new Date().getFullYear()} {profile.name}</span>
+                <span>
+                    Press <kbd>{isMac ? "⌘" : "Ctrl"}</kbd> <kbd>K</kbd> to jump anywhere
+                </span>
+            </Bottom>
+        </>
     );
 };
 

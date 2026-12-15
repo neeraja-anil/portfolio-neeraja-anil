@@ -1,26 +1,22 @@
 import React from "react";
-import { CloseIcon, Container, DropdownMenu, DropdownWrapper, Icon, Item } from "./style";
-import { Link } from "react-scroll";
+import { CloseButton, CloseIcon, Container, Item, ResumeLink } from "./style";
+import { navLinks, scrollProps } from "../navbar/NavBar";
+import { profile } from "../../data/resume";
 
 const Dropdown = ({ isOpen, toggle }) => {
     return (
-        <Container isOpen={isOpen} toggle={toggle}>
-            <Icon>
-                <CloseIcon onClick={toggle} />
-            </Icon>
-            <DropdownWrapper>
-                <DropdownMenu>
-                    <Link to="about" smooth={true} duration={1000}>
-                        <Item onClick={toggle}>ABOUT</Item>
-                    </Link>
-                    <Link to="projects" smooth={true} duration={1000}>
-                        <Item onClick={toggle}>PROJECTS</Item>
-                    </Link>
-                    <Link to="contact" smooth={true} duration={1000}>
-                        <Item onClick={toggle}>CONTACT</Item>
-                    </Link>
-                </DropdownMenu>
-            </DropdownWrapper>
+        <Container $isOpen={isOpen} aria-hidden={!isOpen}>
+            <CloseButton onClick={toggle} aria-label="Close menu">
+                <CloseIcon />
+            </CloseButton>
+            {navLinks.map(link => (
+                <Item key={link.to} to={link.to} href={`#${link.to}`} onClick={toggle} {...scrollProps}>
+                    {link.label}
+                </Item>
+            ))}
+            <ResumeLink href={profile.resume} target="_blank" rel="noreferrer">
+                Resume
+            </ResumeLink>
         </Container>
     );
 };

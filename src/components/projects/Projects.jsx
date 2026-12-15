@@ -1,99 +1,76 @@
 import React from "react";
-import {
-    Container,
-    Heading,
-    Project,
-    Item,
-    Wrapper,
-    ImageContainer,
-    Image,
-    InfoContainer,
-    Title,
-    Desc,
-    Button,
-    ButtonContainer,
-} from "./style";
-import netflix from "../../img/netflix.png";
-import ecart from '../../img/ecart.png'
-import hygge from '../../img/hygge.png'
-import olx from '../../img/olx.png'
 import { SiGithub } from "react-icons/si";
+import { FiArrowUpRight } from "react-icons/fi";
+import { CardLink, Demo, DemoLink, DemoNote, Desc, Grid, Header, Intro, Project, Title } from "./style";
+import { Section, Tag, Tags } from "../common/style";
+import SectionHeader from "../common/SectionHeader";
+import Reveal from "../common/Reveal";
+import { profile, projects } from "../../data/resume";
 
-const projects = [
-    {
-        name: 'Hygge',
-        desc: 'Currently developing a user-friendly social media website using MERN stack. Implemented Socket.io for real-time chatting, Redux toolkit for state management, JWT for authentication.',
-        github: 'https://github.com/neeraja-anil/hygge-social-media-mern',
-        image: hygge
-    },
-    {
-        name: 'E-cart',
-        desc: 'Developed a functional and user-friendly E-Commerce website managing both admin and user side.',
-        github: 'https://github.com/neeraja-anil/ecart-mern-project',
-        // site: 'https://ecart.ltd',
-        image: ecart,
-    },
-    {
-        name: 'Netflix Clone',
-        desc: 'Developed a functional Netfilx Clone Website using React.js and TMDB API.',
-        github: 'https://github.com/neeraja-anil/Netflix-clone-react',
-        image: netflix
-    },
-    {
-        name: 'OLX Clone',
-        desc: 'Developed a functional OLX Clone website using React.js and google firebase as backend and database.',
-        github: 'https://github.com/neeraja-anil/olx-clone-react',
-        image: olx
-    },
+// Tilts a card slightly toward the pointer.
+const tilt = e => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-2px)`;
+};
 
-
-]
+const untilt = e => {
+    e.currentTarget.style.transform = "";
+};
 
 const Projects = () => {
     return (
-        <Container id="projects">
-            <Wrapper>
-                <Heading>Projects</Heading>
-                <Project>
-                    {
-                        projects.map((project, index) => {
-                            return (
-                                <Item key={index}>
-                                    <ImageContainer>
-                                        <Image src={project.image} />
-                                    </ImageContainer>
-                                    <InfoContainer>
-                                        <Title>{project.name}</Title>
-                                        <Desc>
-                                            {project.desc}
-                                        </Desc>
-                                        <ButtonContainer>
-                                            <a
-                                                href={project.github}
-                                                style={{ textDecoration: "none" }}
-                                            >
-                                                <Button>
-                                                    View Project <SiGithub style={{ marginLeft: "10px" }} />
-                                                </Button>
-                                            </a>
-                                            <a
-                                                href={project.site}
-                                                style={{ textDecoration: "none" }}
-                                            >
-                                                {
-                                                    project.site &&
-                                                    <Button>Visit Site</Button>
-                                                }
-                                            </a>
-                                        </ButtonContainer>
-                                    </InfoContainer>
-                                </Item>
-                            )
-                        })
-                    }
-                </Project>
-            </Wrapper>
-        </Container>
+        <Section id="projects">
+            <SectionHeader index="04" eyebrow="Projects" title="Side projects">
+                <Intro>
+                    Things I build on my own time, mostly modern Java. More on{" "}
+                    <a href={profile.github} target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
+                        GitHub
+                    </a>
+                    .
+                </Intro>
+            </SectionHeader>
+            <Grid>
+                {projects.map((project, index) => (
+                    <Reveal key={project.name} delay={index * 80}>
+                        <Project onMouseMove={tilt} onMouseLeave={untilt}>
+                            <Header>
+                                <Title>
+                                    <CardLink href={project.github} target="_blank" rel="noreferrer">
+                                        {project.name}
+                                    </CardLink>
+                                </Title>
+                                <span aria-hidden="true">
+                                    <SiGithub /> <FiArrowUpRight />
+                                </span>
+                            </Header>
+                            <Desc>{project.desc}</Desc>
+                            {project.demo && (
+                                <Demo>
+                                    <DemoLink href={project.demo.url} target="_blank" rel="noreferrer">
+                                        Live demo <FiArrowUpRight />
+                                    </DemoLink>
+                                    {project.demo.login && (
+                                        <DemoNote>
+                                            Sign in as <code>{project.demo.login.username}</code> /{" "}
+                                            <code>{project.demo.login.password}</code>
+                                        </DemoNote>
+                                    )}
+                                    {project.demo.note && <DemoNote>{project.demo.note}</DemoNote>}
+                                </Demo>
+                            )}
+                            <Tags>
+                                {project.stack.map(tech => (
+                                    <Tag key={tech}>{tech}</Tag>
+                                ))}
+                            </Tags>
+                        </Project>
+                    </Reveal>
+                ))}
+            </Grid>
+        </Section>
     );
 };
 

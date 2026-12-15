@@ -1,99 +1,109 @@
 import styled from "styled-components";
-import { mobile } from "../../responsive";
+import { Card } from "../common/style";
 
-export const Container = styled.div`
-    height: auto;
+export const Intro = styled.p`
+    max-width: 620px;
+    margin-top: 14px;
+    color: var(--muted);
 `;
 
-export const Wrapper = styled.div`
-    padding: 100px 200px 0 200px;
-    ${mobile({ padding: "100px 20px 0 20px" })}
+export const Grid = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+
+    @media (max-width: 800px) {
+        grid-template-columns: 1fr;
+    }
 `;
 
-export const Heading = styled.h1`
-    text-align: center;
-    text-decoration: underline #00bfa6 4px;
-    ${mobile({ fontSize: "20px" })}
-`;
-
-export const Project = styled.div`
-    margin-top: 20px;
-`;
-
-export const Item = styled.div`
-    flex: 1;
-    height: 400px;
-    margin: 20px 0;
+export const Project = styled(Card).attrs({ as: "article" })`
     display: flex;
-    border-radius: 24px;
-    background-color: #ffffff;
-    ${mobile({
-        flexDirection: "column",
-    })}
-`;
-
-export const ImageContainer = styled.div`
-    flex: 1;
-    height: 100%;
-    width: 100%;
-    ${mobile({ height: "50%" })}
-`;
-
-export const Image = styled.img`
-    height: 100%;
-    width: 100%;
-    object-fit: contain;
-    border-radius: 24px 0 0 24px;
-    ${mobile({ borderRadius: "24px 24px 0 0" })}
-`;
-
-export const InfoContainer = styled.div`
-    flex: 1;
-    display: flex;
-    align-items: start;
-    justify-content: space-around;
     flex-direction: column;
-    padding: 100px 60px;
-    ${mobile({
-        padding: "10px 10px",
-    })}
+    height: 100%;
+    padding: 28px;
+    transition: border-color 0.2s ease, transform 0.15s ease-out;
+
+    &:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
 `;
 
-export const Title = styled.h1`
-    font-family: "Playfair Display", sans-serif;
-    font-size: 40px;
-    color: #25282b;
-    ${mobile({ fontSize: "25px" })}
-`;
-
-export const Desc = styled.div`
-    font-family: "Nunito", sans-serif;
-    font-size: 18px;
-    color: #828282;
-`;
-
-export const ButtonContainer = styled.div`
+export const Header = styled.div`
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: var(--muted);
+
+    ${Project}:hover & {
+        color: var(--accent);
+    }
 `;
 
-export const Button = styled.button`
-    margin-right: 20px;
-    padding: 8px 24px;
-    background-color: #ffffff;
-    border: 1px solid #25282b;
-    border-radius: 24px;
-    color: #25282b;
-    cursor: pointer;
-    transition: all 0.5s ease;
-    &:hover {
-        background-color: #25282b;
-        color: #ffffff;
+export const Title = styled.h3`
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+`;
+
+// The title link stretches over the whole card, so clicking anywhere opens the code.
+export const CardLink = styled.a`
+    color: inherit;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
     }
 
-    display: flex;
+    &:focus-visible {
+        outline: none;
+    }
+
+    &:focus-visible::after {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+`;
+
+// Sits above the stretched title link, so the demo link can be clicked and the login selected and copied.
+export const Demo = styled.div`
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+`;
+
+export const DemoLink = styled.a`
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    ${mobile({ padding: "5px 10px", borderRadius: "10px", fontSize: "12px" })}
+    gap: 4px;
+    color: var(--accent);
+
+    &:hover {
+        text-decoration: underline;
+    }
+`;
+
+export const DemoNote = styled.p`
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+
+    code {
+        color: var(--text);
+    }
+`;
+
+export const Desc = styled.p`
+    flex: 1;
+    color: var(--muted);
+    font-size: 15.5px;
+    margin-bottom: 24px;
 `;

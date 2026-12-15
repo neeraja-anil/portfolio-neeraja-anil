@@ -1,58 +1,55 @@
 import styled from "styled-components";
+import { Link } from "react-scroll";
 import { IoClose } from "react-icons/io5";
 
 export const Container = styled.div`
     position: fixed;
-    z-index: 999;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    top: 0;
-    left: 0;
-    opacity: ${props => (props.isOpen ? "1" : "0")};
-    background-color: #00bfa6;
-    top: ${props => (props.isOpen ? "0" : "-100%")};
-    transition: 0.3s ease-in-out;
-`;
-
-export const Icon = styled.div`
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    outline: none;
-    background-color: transparent;
-    font-size: 35px;
-    z-index: 10;
-`;
-
-export const CloseIcon = styled(IoClose)`
-    color: #ffffff;
-    cursor: pointer;
-`;
-
-export const DropdownWrapper = styled.div`
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-`;
-
-export const DropdownMenu = styled.div`
-    height: 100%;
-    width: 100%;
+    inset: 0;
+    z-index: 100;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+    gap: 32px;
+    background-color: rgba(10, 13, 20, 0.97);
+    backdrop-filter: blur(8px);
+    opacity: ${props => (props.$isOpen ? "1" : "0")};
+    visibility: ${props => (props.$isOpen ? "visible" : "hidden")};
+    transform: translateY(${props => (props.$isOpen ? "0" : "-16px")});
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
 `;
 
-export const Item = styled.div`
-    text-align: center;
-    margin: 40px 0;
-    color: #ffffff;
-    font-size: 24px;
+export const CloseButton = styled.button`
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 32px;
     cursor: pointer;
+    display: flex;
+`;
+
+export const CloseIcon = IoClose;
+
+export const Item = styled(Link)`
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--accent);
+    }
+`;
+
+export const ResumeLink = styled.a`
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
 `;
