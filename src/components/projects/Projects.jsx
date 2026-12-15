@@ -1,7 +1,7 @@
 import React from "react";
 import { SiGithub } from "react-icons/si";
 import { FiArrowUpRight } from "react-icons/fi";
-import { Desc, Grid, Header, Intro, Project, Title } from "./style";
+import { CardLink, Demo, DemoLink, DemoNote, Desc, Grid, Header, Intro, Project, Title } from "./style";
 import { Section, Tag, Tags } from "../common/style";
 import SectionHeader from "../common/SectionHeader";
 import Reveal from "../common/Reveal";
@@ -25,7 +25,7 @@ const Projects = () => {
         <Section id="projects">
             <SectionHeader index="04" eyebrow="Projects" title="Side projects">
                 <Intro>
-                    Full-stack apps I built on my own time. More on{" "}
+                    Things I build on my own time, mostly modern Java. More on{" "}
                     <a href={profile.github} target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
                         GitHub
                     </a>
@@ -35,14 +35,32 @@ const Projects = () => {
             <Grid>
                 {projects.map((project, index) => (
                     <Reveal key={project.name} delay={index * 80}>
-                        <Project href={project.github} target="_blank" rel="noreferrer" onMouseMove={tilt} onMouseLeave={untilt}>
+                        <Project onMouseMove={tilt} onMouseLeave={untilt}>
                             <Header>
-                                <Title>{project.name}</Title>
-                                <span>
+                                <Title>
+                                    <CardLink href={project.github} target="_blank" rel="noreferrer">
+                                        {project.name}
+                                    </CardLink>
+                                </Title>
+                                <span aria-hidden="true">
                                     <SiGithub /> <FiArrowUpRight />
                                 </span>
                             </Header>
                             <Desc>{project.desc}</Desc>
+                            {project.demo && (
+                                <Demo>
+                                    <DemoLink href={project.demo.url} target="_blank" rel="noreferrer">
+                                        Live demo <FiArrowUpRight />
+                                    </DemoLink>
+                                    {project.demo.login && (
+                                        <DemoNote>
+                                            Sign in as <code>{project.demo.login.username}</code> /{" "}
+                                            <code>{project.demo.login.password}</code>
+                                        </DemoNote>
+                                    )}
+                                    {project.demo.note && <DemoNote>{project.demo.note}</DemoNote>}
+                                </Demo>
+                            )}
                             <Tags>
                                 {project.stack.map(tech => (
                                     <Tag key={tech}>{tech}</Tag>

@@ -120,7 +120,7 @@ export const skills = [
     { name: "Java 17", group: "Languages", where: "Hatio", note: "My daily language. I migrated legacy BBPS services from Java 7 to Java 17." },
     { name: "SQL", group: "Languages", where: "Hatio", note: "Oracle-backed BBPS services and reconciliation reporting." },
     { name: "JavaScript", group: "Languages", where: "Nectar IT · Side projects", note: "Front-end work at Nectar IT and full-stack MERN side projects." },
-    { name: "TypeScript", group: "Languages", where: "Nectar IT", note: "React + TypeScript dashboards for IoT asset monitoring." },
+    { name: "TypeScript", group: "Languages", where: "Nectar IT · Side projects", note: "React + TypeScript dashboards for IoT asset monitoring, and the Job Hunt Autopilot frontend." },
     { name: "Spring Boot", group: "Backend", where: "Hatio", note: "The core framework behind the BBPS REST APIs and services I work on." },
     { name: "Spring Data JPA", group: "Backend", where: "Hatio", note: "Persistence layer for BBPS services on Oracle." },
     { name: "Hibernate", group: "Backend", where: "Hatio", note: "ORM for BBPS services, alongside Spring Data JPA." },
@@ -138,23 +138,41 @@ export const skills = [
     { name: "JUnit", group: "Quality & Security", where: "Hatio", note: "Unit tests for Spring Boot services." },
     { name: "Log4j2", group: "Quality & Security", where: "Hatio", note: "Logging that supports production issue investigation." },
     { name: "PII Encryption", group: "Quality & Security", where: "Hatio", note: "Planned and led the PII module: secure data handling and encryption workflows." },
-    { name: "React", group: "Frontend", where: "Nectar IT · Side projects", note: "Real-time IoT dashboards at Nectar IT, plus the Hygge and E-cart side projects." },
+    { name: "React", group: "Frontend", where: "Nectar IT · Side projects", note: "Real-time IoT dashboards at Nectar IT, and the Vite + React frontend of Job Hunt Autopilot." },
     { name: "GraphQL", group: "Frontend", where: "Nectar IT", note: "Integrated GraphQL APIs to power real-time monitoring dashboards." },
-    { name: "Redux Toolkit", group: "Frontend", where: "Side projects", note: "State management in the Hygge social app." },
+    { name: "Redux Toolkit", group: "Frontend", where: "Side projects", note: "State management in my earlier MERN side projects." },
 ];
 
 export const projects = [
     {
-        name: "Hygge",
-        desc: "A full-stack social media app with real-time chat over Socket.io, JWT authentication and Redux Toolkit for state management.",
-        stack: ["MongoDB", "Express", "React", "Node.js", "Socket.io"],
-        github: "https://github.com/neeraja-anil/hygge-social-media-mern",
+        name: "ACME Salary Management",
+        desc: "An HR app that replaces Excel for managing pay across 10,000 employees. Salary history is append-only and enforced by the database, every change is audited, and CSV imports are all-or-nothing.",
+        stack: ["Java 17", "Spring Boot 4", "JPA", "Flyway", "SQLite", "Angular", "Docker"],
+        github: "https://github.com/neeraja-anil/acme-salary-management",
+        // A public demo login: the free Render instance wipes its data and resets this account on every restart.
+        demo: {
+            url: "https://acme-salary-management-rrt6.onrender.com/",
+            login: { username: "admin", password: "Admin@1234" },
+            note: "Free hosting: the first visit can take a minute to wake up.",
+        },
     },
     {
-        name: "E-cart",
-        desc: "An e-commerce site with separate admin and customer experiences, covering catalog management, cart and checkout.",
-        stack: ["MongoDB", "Express", "React", "Node.js"],
-        github: "https://github.com/neeraja-anil/ecart-mern-project",
+        name: "Job Hunt Autopilot",
+        desc: "Collects job postings every morning, scores them with Claude and drafts applications. A Spring Modulith app with ArchUnit-enforced module boundaries and Testcontainers tests, built with the BMAD Method.",
+        stack: ["Java 25", "Spring Boot 4", "Spring Modulith", "PostgreSQL", "Testcontainers", "React", "BMAD Method"],
+        github: "https://github.com/neeraja-anil/job-hunt-autopilot",
+    },
+    {
+        name: "ECS Deploy & Chat",
+        desc: "A Spring Boot service on AWS Fargate with all infrastructure in Terraform. A chat page changes it from plain English: OpenAI picks an allowed action, Java validates it, and the AWS SDK applies it.",
+        stack: ["Java 17", "Spring Boot", "AWS ECS", "Terraform", "Docker", "OpenAI API"],
+        github: "https://github.com/neeraja-anil/ecs-deploy-and-chat",
+    },
+    {
+        name: "Track-it",
+        desc: "A desktop app that pops up at the end of every workday and logs my hours straight to ClickUp. I built it after going a whole month without logging any.",
+        stack: ["Java 17", "Swing", "ClickUp API", "Maven", "cron"],
+        github: "https://github.com/neeraja-anil/track-it",
     },
 ];
 
